@@ -1,9 +1,9 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '4.1.1'
+	id 'org.springframework.boot' version '4.2.0'
 	id 'io.spring.dependency-management' version '1.1.7'
-    id 'org.cyclonedx.bom' version '3.4.1'
-    id 'org.graalvm.buildtools.native' version '1.1.14'
+    id 'org.cyclonedx.bom' version '3.6.1'
+    id 'org.graalvm.buildtools.native' version '1.1.21'
 }
 
 group = "com.example"
@@ -20,9 +20,9 @@ repositories {
 }
 
 ext {
-    set("arconiaVersion", "0.30.0")
-    set("jobRunrVersion", "8.8.2")
-    set('springAiVersion', "2.0.1")
+    set("arconiaVersion", "0.34.0")
+    set("jobRunrVersion", "9.1.0")
+    set('springAiVersion', "2.1.0")
 }
 
 dependencies {
@@ -34,23 +34,24 @@ dependencies {
 
     implementation "org.springframework.ai:spring-ai-starter-model-ollama"
     implementation "org.springframework.ai:spring-ai-starter-vector-store-pgvector"
-    //implementation "org.springframework.ai:spring-ai-advisors-vector-store"
     implementation "org.springframework.ai:spring-ai-rag"
 
     implementation "org.jobrunr:jobrunr-spring-boot-4-starter:${jobRunrVersion}"
 
     implementation "io.arconia:arconia-ai-docling-document-reader"
     implementation "io.arconia:arconia-opentelemetry-spring-boot-starter"
-    implementation "io.arconia:arconia-openinference-ai-semantic-conventions"
+    implementation "io.arconia:arconia-opentelemetry-ai-semantic-conventions"
     implementation "net.ttddyy.observation:datasource-micrometer-spring-boot"
 
     runtimeOnly "org.postgresql:postgresql"
 
+	developmentOnly 'io.arconia:arconia-dev'
     developmentOnly "org.springframework.boot:spring-boot-devtools"
     testAndDevelopmentOnly "io.arconia:arconia-dev-services-docling"
-    testAndDevelopmentOnly "io.arconia:arconia-dev-services-phoenix"
+    testAndDevelopmentOnly "io.arconia:arconia-dev-services-langfuse"
     testAndDevelopmentOnly "io.arconia:arconia-dev-services-postgresql"
 
+    testImplementation "io.arconia:arconia-opentelemetry-spring-boot-starter-test"
     testImplementation "org.springframework.boot:spring-boot-starter-actuator-test"
     testImplementation "org.springframework.boot:spring-boot-starter-data-jdbc-test"
     testImplementation "org.springframework.boot:spring-boot-starter-flyway-test"
@@ -74,5 +75,6 @@ tasks.named("test") {
 }
 
 tasks.named("bootBuildImage") {
-    builder = "docker.io/paketobuildpacks/builder-noble-java-tiny"
+    builder = 'docker.io/paketobuildpacks/ubuntu-resolute-builder'
+    runImage = 'docker.io/paketobuildpacks/ubuntu-resolute-run-tiny'
 }

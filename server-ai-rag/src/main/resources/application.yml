@@ -6,7 +6,7 @@ spring:
       init:
         pull-model-strategy: when_missing
       chat:
-        model: ministral-3:8b
+        model: qwen3.5:2b
       embedding:
         model: granite-embedding:278m
     vectorstore:
